@@ -1501,5 +1501,76 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && location.h
   addEventListener('load', ()=>{ try { navigator.serviceWorker.register('sw.js').catch(()=>{}); } catch(e){} });
 }
 </script>
+Analytics snippet
+ · HTML
+<script>
+/* ===== Juicy Slice: Firebase Analytics events + best-score protection =====
+   Paste this whole block in index.html, right BEFORE the closing </body> tag
+   (after the big game <script> block). Nothing else in the file needs to change. */
+(function(){
+  function track(n, p){
+    try { if (window.AndroidApp && AndroidApp.logEvent) AndroidApp.logEvent(n, JSON.stringify(p || {})); } catch(e){}
+  }
+  function wrap(name, before, after){
+    var f = window[name]; if (typeof f !== 'function') return;
+    window[name] = function(){
+      if (before){ try { before.apply(this, arguments); } catch(e){} }
+      var r = f.apply(this, arguments);
+      if (after){ try { after.apply(this, arguments); } catch(e){} }
+      return r;
+    };
+  }
+  function owned(){ return ((user && user.owned) || []).concat((user && user.bought) || []); }
+  var lastOwned = null, lvlBefore = 1;
+ 
+  /* screens */
+  wrap('showScreen', null, function(id){ track('screen_open', {screen: id || 'game'}); });
+  wrap('showHome', null, function(){ lastOwned = owned(); });
+ 
+  /* game flow */
+  wrap('startGame', null, function(){ track('game_start', {knife: user.knife, best: user.best, coins: user.coins || 0}); });
+  wrap('finishRun', function(){
+    if (!runSaved) track('game_over', {score: score, level: level, sliced: slicedRun, coins_earned: coinsRun, reason: overReason, revived: revivedRun ? 1 : 0});
+  }, null);
+  wrap('addScore', function(){ lvlBefore = level; }, function(){ if (level > lvlBefore) track('level_up', {level: level}); });
+ 
+  /* login / sign up / who is playing */
+  wrap('cloudLoggedIn', null, function(uid, profile, isNew){
+    try {
+      if (window.AndroidApp && AndroidApp.setUserId) AndroidApp.setUserId(uid);
+      if (window.AndroidApp && AndroidApp.setUserProperty) AndroidApp.setUserProperty('tier', tierFor(user.best).name);
+    } catch(e){}
+    track(isNew ? 'sign_up' : 'login', {method: 'email'});
+  });
+ 
+  /* shop purchases: any new knife / frame / avatar in the saved profile */
+  wrap('saveUser', null, function(){
+    if (!user || lastOwned === null) return;
+    var now = owned();
+    now.forEach(function(id){ if (lastOwned.indexOf(id) < 0) track('spend_virtual_currency', {item_name: id, virtual_currency_name: 'coins', value: 0}); });
+    lastOwned = now;
+  });
+ 
+  /* BEST-SCORE PROTECTION: never let an older / offline copy lower best, level, games, sliced */
+  if (typeof cloud !== 'undefined'){
+    cloud.saveProfile = async function(uid, p){
+      var self = this;
+      var m = await self.fb.runTransaction(self.db, async function(tx){
+        var ref = self.userDoc(uid), snap = await tx.get(ref), old = snap.exists() ? snap.data() : {};
+        var out = Object.assign({}, p);
+        ['best','sliced','games','topLevel'].forEach(function(f){ out[f] = Math.max(p[f] || 0, old[f] || 0); });
+        ['owned','bought'].forEach(function(f){ out[f] = Array.from(new Set((old[f] || []).concat(p[f] || []))); });
+        tx.set(ref, out, {merge: true});
+        return out;
+      });
+      if (user && userKey === uid){
+        ['best','sliced','games','topLevel'].forEach(function(f){ if ((m[f] || 0) > (user[f] || 0)) user[f] = m[f]; });
+        ['owned','bought'].forEach(function(f){ user[f] = m[f]; });
+      }
+      return m;
+    };
+  }
+})();
+</script>
 </body>
 </html>
