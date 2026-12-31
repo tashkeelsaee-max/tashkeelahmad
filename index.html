@@ -260,6 +260,42 @@
 .cf.r{right:-2px;bottom:-2px;transform:rotate(14deg);font-size:clamp(54px,18vw,90px)}
 .cf.r2{right:clamp(36px,13vw,70px);bottom:-6px;font-size:clamp(30px,10vw,48px);transform:rotate(-8deg)}
 @media (max-height:640px){.awn{height:52px}.awn i{font-size:30px}.cf{display:none!important}}
+
+/* ---- live duel ---- */
+#duel{position:fixed;inset:0;z-index:600;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,4,30,.86);overflow:hidden}
+#duel.win{background:radial-gradient(circle at 50% 40%,#ffe27a,#f08a00 45%,#4a1a00 100%)}
+#duel.lose{background:radial-gradient(circle at 50% 40%,#5a1a2a,#1a0610 60%,#000 100%)}
+#duel.draw{background:radial-gradient(circle at 50% 40%,#5b7fd0,#1b2a5a 70%,#0a1030 100%)}
+.dcard{position:relative;z-index:2;width:100%;max-width:360px;text-align:center;color:#fff;font-family:var(--ui)}
+.dcard h2{margin:6px 0;font-size:26px;color:#ffe45c;text-shadow:0 3px 0 #5a2b00}
+.dcard p{margin:6px 0;font-size:14px}
+.dsp{width:64px;height:64px;margin:14px auto;border-radius:50%;border:7px solid rgba(255,255,255,.2);border-top-color:#ffd54f;animation:dspin .9s linear infinite}
+@keyframes dspin{to{transform:rotate(360deg)}}
+.dcnt{font:900 150px var(--ui);color:#ffe45c;-webkit-text-stroke:8px #7a2600;paint-order:stroke fill;animation:dcount .9s ease-out both}
+@keyframes dcount{0%{transform:scale(2.6);opacity:0}30%{opacity:1}100%{transform:scale(.85);opacity:.9}}
+.dvs{display:flex;gap:10px;align-items:stretch;justify-content:center;margin:14px 0}
+.dvs div{flex:1;border-radius:16px;padding:10px 4px;background:rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.25)}
+.dvs b{display:block;font-size:30px;color:#ffe45c}
+.dvs small{display:block;font-weight:800;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dvs .w{border-color:#ffd54f;box-shadow:0 0 18px rgba(255,213,79,.7);background:rgba(255,200,40,.25)}
+.dres{font:900 clamp(46px,16vw,74px) var(--ui);line-height:1;margin:2px 0 6px;letter-spacing:1px}
+.dwin .dres{color:#fff35a;-webkit-text-stroke:7px #8a3200;paint-order:stroke fill;text-shadow:0 6px 0 #8a3200,0 0 30px #fff;animation:dwinT 1s cubic-bezier(.2,1.6,.4,1) both,dglow 1.2s 1s ease-in-out infinite alternate}
+@keyframes dwinT{0%{transform:scale(0) rotate(-20deg)}70%{transform:scale(1.25) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes dglow{from{filter:drop-shadow(0 0 6px #fff)}to{filter:drop-shadow(0 0 22px #ffd54f)}}
+.dtro{font-size:96px;animation:dbounce 1s .3s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+@keyframes dbounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-16px) scale(1.12)}}
+#duel.win::before{content:'';position:absolute;left:50%;top:38%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(rgba(255,255,255,.22) 0 8deg,transparent 8deg 20deg);animation:dspin 14s linear infinite;border-radius:50%;z-index:1;-webkit-mask-image:radial-gradient(circle,#000 10%,transparent 65%);mask-image:radial-gradient(circle,#000 10%,transparent 65%)}
+.dlose .dres{color:#ff4a5e;-webkit-text-stroke:6px #2a0008;paint-order:stroke fill;text-shadow:0 6px 0 #2a0008;animation:dloseT .8s ease-out both,dshake .5s .8s 2}
+@keyframes dloseT{0%{transform:translateY(-120px) scale(1.6);opacity:0}60%{transform:translateY(10px) scale(.95);opacity:1}100%{transform:none}}
+@keyframes dshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px) rotate(-2deg)}75%{transform:translateX(10px) rotate(2deg)}}
+.dlose .dtro{animation:dsad 2s ease-in-out infinite;filter:grayscale(.7) drop-shadow(0 8px 10px rgba(0,0,0,.6))}
+@keyframes dsad{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(8px) rotate(6deg)}}
+.ddraw .dres{color:#cfe0ff;-webkit-text-stroke:6px #12245a;paint-order:stroke fill;animation:dwinT .8s both}
+#dconf{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#dconf i{position:absolute;top:-40px;font-style:normal;animation:dfall linear forwards}
+@keyframes dfall{to{transform:translateY(110vh) rotate(540deg)}}
+.dcard .mbtns{margin-top:14px;flex-direction:column}
+.dcard .reward{display:inline-block;margin-top:8px;padding:6px 16px;border-radius:20px;background:rgba(0,0,0,.35);border:2px solid #ffd54f;color:#ffe45c;font-weight:900;animation:popIn .5s .9s backwards}
 /* ---- smooth animations ---- */
 button,.sb,.nb,.qbtn,.mpill,.knife,.pick div,.chip,.big,.hPill u,.lbrow,.stat{transition:transform .14s cubic-bezier(.2,.9,.3,1.3),filter .14s,box-shadow .14s,background .2s,opacity .2s;-webkit-tap-highlight-color:transparent}
 button:active,.sb:active,.nb:active,.qbtn:active,.mpill:active,.knife:active,.pick div:active,.hPill u:active{transform:scale(.92) translateY(2px);filter:brightness(1.15)}
@@ -650,6 +686,7 @@ h3{color:#fff3d6;text-shadow:0 2px 0 #6b3510}
 </section>
 
 <div id="modal" class="hidden"><div class="mcard" id="mcard"></div></div>
+<div id="duel" class="hidden"><div id="dconf"></div><div class="dcard" id="dcard"></div></div>
 <script>
 /* =========================================================
    JUICY SLICE — single-file game (canvas + WebAudio)
@@ -966,7 +1003,7 @@ Object.assign(cloud, {
     const [r1, r2, c1, c2] = await Promise.all([q('requests','from'), q('requests','to'), q('challenges','from'), q('challenges','to')]);
     const mp = s => s.docs.map(x => ({id:x.id, ...x.data()}));
     const reqs = [...mp(r1), ...mp(r2)];
-    const chs = [...mp(c1), ...mp(c2)].sort((a,b) => (b.created||0) - (a.created||0)).slice(0, 30);
+    const chs = [...mp(c1), ...mp(c2)].filter(c => !c.live).sort((a,b) => (b.created||0) - (a.created||0)).slice(0, 30);
     const friends = await Promise.all(reqs.filter(r => r.status === 'accepted').map(async r => {
       const uid = r.from === me ? r.to : r.from; let p = {};
       try { p = await this.loadProfile(uid) || {}; } catch(_){}
@@ -1262,7 +1299,7 @@ $('frBody').onclick = async e => {
   const b = e.target.closest('button[data-act]'); if (!b || !frData) return;
   const act = b.dataset.act, id = b.dataset.id;
   try {
-    if (act === 'chal'){ sfx.click(); activeChallenge = {mode:'create', friend:{uid:b.dataset.uid, name:b.dataset.name}}; startGame(); return; }
+    if (act === 'chal'){ sfx.click(); duelRequest({uid:b.dataset.uid, name:b.dataset.name}); return; }
     if (act === 'play'){
       const c = frData.challenges.find(x => x.id === id); if (!c) return; sfx.click();
       activeChallenge = {mode:'accept', id, from:c.from, target:c.fromScore, friend:{uid:c.from, name:c.fromName}}; startGame(); return;
@@ -1567,14 +1604,131 @@ function homePopups(){
     if (welcomeShown){ user.streak = {n:1, last:today}; }           // day 1 is covered by the welcome gift
     else { const n = st.last === yesterdayKey() ? (st.n >= 7 ? 1 : st.n + 1) : 1; pushPop('streak', () => popStreak(n)); }
   }
+  try { startLiveListener(); } catch(_){ }
   checkChallenges(); clearInterval(chalPollT); chalPollT = setInterval(checkChallenges, 40000);
 }
 setTimeout(() => { if (user && state === 'menu' && !$('home').classList.contains('hidden')){ try { renderStarter(); homePopups(); } catch(_){ } } }, 0);
 
 
 
+
+/* ================= LIVE DUEL (real-time challenge) ================= */
+let liveUnsub = null, liveUid = null, duelWatch = null, duelTimer = null, duelCur = null;
+const liveSeen = new Set(), liveDone = new Set();
+const dEl = $('duel'), dCard = $('dcard');
+function duelShow(html, cls){ dEl.className = cls || ''; dCard.className = 'dcard ' + (cls || ''); dCard.innerHTML = html; $('dconf').innerHTML = ''; }
+function duelClose(){ clearTimeout(duelTimer); if (duelWatch){ try { duelWatch(); } catch(_){ } duelWatch = null; } dEl.className = 'hidden'; $('dconf').innerHTML = ''; }
+function duelDocWatch(id, cb){ if (duelWatch){ try { duelWatch(); } catch(_){ } } const F = cloud.fb; duelWatch = F.onSnapshot(F.doc(cloud.db, 'challenges', id), sn => { if (sn.exists()) cb({id, ...sn.data()}); }, () => {}); }
+const duelSet = (id, patch) => cloud.fb.updateDoc(cloud.fb.doc(cloud.db, 'challenges', id), patch);
+/* sender: ask a friend */
+async function duelRequest(friend){
+  if (!cloud.on || cloud.uid !== userKey || isGuest()){ return; }
+  duelShow(`<div class="dsp"></div><h2>⚔️ Challenge sent!</h2><p>Waiting for <b>${esc(friend.name)}</b> to accept…</p><div class="mbtns"><button class="big ghost" id="dCancel">✖ CANCEL</button></div>`);
+  dEl.classList.remove('hidden'); dEl.className = '';
+  let id;
+  try { id = await cloud.fb.addDoc(cloud.col('challenges'), {from:cloud.uid, to:friend.uid, fromName:user.name, toName:friend.name, live:true, status:'pending', fromScore:null, toScore:null, winner:null, claimed:[], created:Date.now()}).then(r => r.id); }
+  catch(e){ duelShow(`<h2>😕 Could not send</h2><p>Check your internet and try again.</p><div class="mbtns"><button class="big" id="dOk">OK</button></div>`); $('dOk').onclick = duelClose; return; }
+  markStarter('social');
+  let started = false;
+  $('dCancel').onclick = async () => { sfx.click(); started = true; try { await duelSet(id, {status:'cancelled'}); } catch(_){ } duelClose(); };
+  duelDocWatch(id, c => {
+    if (started) return;
+    if (c.status === 'accepted'){ started = true; clearTimeout(duelTimer); runDuel(id, 'from', {uid:friend.uid, name:friend.name}); }
+    else if (c.status === 'declined'){ started = true; clearTimeout(duelTimer); sfx.miss(); duelShow(`<div style="font-size:70px">🚫</div><h2>${esc(friend.name)} declined</h2><p>Maybe next time!</p><div class="mbtns"><button class="big" id="dOk">OK</button></div>`); $('dOk').onclick = duelClose; }
+  });
+  duelTimer = setTimeout(async () => { if (started) return; started = true; try { await duelSet(id, {status:'expired'}); } catch(_){ } sfx.miss(); duelShow(`<div style="font-size:70px">⏳</div><h2>No response</h2><p>${esc(friend.name)} did not accept in time.</p><div class="mbtns"><button class="big" id="dOk">OK</button></div>`); $('dOk').onclick = duelClose; }, 60000);
+}
+/* receiver: listen for live requests */
+function startLiveListener(){
+  if (!cloud.on || cloud.uid !== userKey || isGuest()) return;
+  if (liveUnsub && liveUid === cloud.uid) return;
+  if (liveUnsub){ try { liveUnsub(); } catch(_){ } liveUnsub = null; }
+  liveUid = cloud.uid; const F = cloud.fb;
+  try {
+    liveUnsub = F.onSnapshot(F.query(cloud.col('challenges'), F.where('to', '==', cloud.uid)), snap => {
+      snap.docChanges().forEach(ch => {
+        if (ch.type === 'removed') return;
+        const c = {id:ch.doc.id, ...ch.doc.data()};
+        if (!c.live || c.status !== 'pending' || liveSeen.has(c.id)) return;
+        if (Date.now() - (c.created || 0) > 75000) return;
+        liveSeen.add(c.id); incomingLive(c);
+      });
+    }, () => {});
+  } catch(_){ }
+}
+function incomingLive(c){
+  if (state === 'play' || !dEl.classList.contains('hidden')) { duelSet(c.id, {status:'declined'}).catch(()=>{}); return; }
+  try { closeModal(); } catch(_){ }
+  sfx.chime([784,1047,1319], .08); buzz([40,60,40]); voice('Challenge!');
+  duelShow(`<div style="font-size:64px;animation:bob 1s infinite">⚔️</div><h2>${esc(c.fromName || 'A friend')} challenges you!</h2><p>Live duel — highest score wins.<br>The game starts when you accept.</p><div class="mbtns"><button class="big" id="dPlay">▶ PLAY NOW</button><button class="big ghost" id="dDec">✖ DECLINE</button></div>`);
+  dEl.className = '';
+  let done = false;
+  duelDocWatch(c.id, d => { if (!done && d.status !== 'pending'){ done = true; duelClose(); } });
+  duelTimer = setTimeout(() => { if (!done){ done = true; duelClose(); } }, 55000);
+  $('dDec').onclick = async () => { if (done) return; done = true; sfx.click(); try { await duelSet(c.id, {status:'declined'}); } catch(_){ } duelClose(); };
+  $('dPlay').onclick = async () => {
+    if (done) return; done = true; sfx.click(); clearTimeout(duelTimer);
+    try {
+      const sn = await cloud.fb.getDoc(cloud.fb.doc(cloud.db, 'challenges', c.id));
+      if (!sn.exists() || sn.data().status !== 'pending'){ duelShow(`<div style="font-size:60px">⌛</div><h2>Challenge expired</h2><div class="mbtns"><button class="big" id="dOk">OK</button></div>`); $('dOk').onclick = duelClose; return; }
+      await duelSet(c.id, {status:'accepted'});
+    } catch(_){ duelShow(`<h2>😕 Could not join</h2><div class="mbtns"><button class="big" id="dOk">OK</button></div>`); $('dOk').onclick = duelClose; return; }
+    runDuel(c.id, 'to', {uid:c.from, name:c.fromName || 'Friend'});
+  };
+}
+/* both players: 3-2-1 then play */
+function runDuel(id, role, opp){
+  if (duelWatch){ try { duelWatch(); } catch(_){ } duelWatch = null; }
+  duelCur = {id, role, opp};
+  let n = 3;
+  const tick = () => {
+    if (n > 0){ duelShow(`<p style="font-size:16px;font-weight:900">⚔️ DUEL vs ${esc(opp.name)}</p><div class="dcnt" id="dN">${n}</div>`); sfx.click(); buzz(20); n--; setTimeout(tick, 900); }
+    else { duelShow(`<div class="dcnt" style="font-size:90px">GO!</div>`); sfx.chime([1047,1319,1568], .06); setTimeout(() => { duelClose(); activeChallenge = {mode:'live', id, role, friend:opp}; startGame(); }, 450); }
+  };
+  tick();
+}
+/* after my run ends */
+function duelFinish(){
+  const d = duelCur, my = score; finishRun();
+  if (!d){ activeChallenge = null; showHome(); return; }
+  const mine = d.role === 'from' ? 'fromScore' : 'toScore', theirs = d.role === 'from' ? 'toScore' : 'fromScore';
+  duelSet(d.id, {[mine]: my}).catch(() => {});
+  duelShow(`<h2>🏁 You scored</h2><div class="dres" style="color:#ffe45c;font-size:64px">${my}</div><div class="dsp"></div><p>Waiting for <b>${esc(d.opp.name)}</b> to finish…</p>`);
+  dEl.className = '';
+  let shown = false;
+  const result = (oppScore, forfeit) => { if (shown) return; shown = true; clearTimeout(duelTimer); duelResult(d, my, oppScore, forfeit); };
+  duelDocWatch(d.id, c => { if (typeof c[theirs] === 'number') result(c[theirs], false); });
+  duelTimer = setTimeout(() => result(-1, true), 120000);
+}
+function duelResult(d, my, opp, forfeit){
+  if (duelWatch){ try { duelWatch(); } catch(_){ } duelWatch = null; }
+  const win = forfeit || my > opp, draw = !forfeit && my === opp, cls = win ? 'win' : draw ? 'draw' : 'lose';
+  if (win && !liveDone.has(d.id)){
+    liveDone.add(d.id); txWhy = 'Duel won'; user.coins = (user.coins || 0) + 50; user.gems = (user.gems || 0) + 1; saveUser();
+    try { cloud.fb.updateDoc(cloud.fb.doc(cloud.db, 'challenges', d.id), {winner: cloud.uid, status:'done', claimed: cloud.fb.arrayUnion(cloud.uid)}); } catch(_){ }
+  } else if (!win && !draw && !liveDone.has(d.id)){
+    liveDone.add(d.id); try { cloud.fb.updateDoc(cloud.fb.doc(cloud.db, 'challenges', d.id), {status:'done'}); } catch(_){ }
+  }
+  const title = win ? 'YOU WIN!' : draw ? 'DRAW!' : 'YOU LOSE', ico = win ? '🏆' : draw ? '🤝' : '💔';
+  duelShow(`<div class="dtro">${ico}</div><div class="dres">${title}</div>
+    <div class="dvs"><div class="${win ? 'w' : ''}"><small>You</small><b>${my}</b></div><div class="${!win && !draw ? 'w' : ''}"><small>${esc(d.opp.name)}</small><b>${forfeit ? '—' : opp}</b></div></div>
+    ${forfeit ? '<p>Your friend left the match.</p>' : ''}${win ? '<div class="reward">+50 🪙  +1 💎</div>' : ''}
+    <div class="mbtns"><button class="big" id="dAgain">⚔️ REMATCH</button><button class="big ghost" id="dHome">🏠 HOME</button></div>`, 'd' + cls);
+  dEl.className = cls;
+  if (win){ sfx.chime([988,1319,1568,1976], .09); voice('You win!'); buzz([60,40,60,40,120]); duelConfetti(['🎉','⭐','🪙','💎','✨','🍉','🍊'], 46); }
+  else if (draw){ sfx.chime([784,784], .1); voice('Draw!'); }
+  else { sfx.miss(); setTimeout(() => sfx.miss(), 250); voice('You lose!'); buzz([200,80,200]); duelConfetti(['💧','💔','😢'], 22, true); }
+  $('dHome').onclick = () => { sfx.click(); activeChallenge = null; duelCur = null; duelClose(); showHome(); };
+  $('dAgain').onclick = () => { sfx.click(); activeChallenge = null; duelCur = null; const o = d.opp; duelClose(); showHome(); duelRequest(o); };
+}
+function duelConfetti(set, n, slow){
+  const box = $('dconf'); let h = '';
+  for (let i = 0; i < n; i++){ const dur = (slow ? 3.5 : 2.2) + Math.random() * 2.2; h += `<i style="left:${Math.random()*100}%;font-size:${16+Math.random()*22}px;animation-duration:${dur}s;animation-delay:${Math.random()*1.6}s">${set[i % set.length]}</i>`; }
+  box.innerHTML = h;
+}
+
 function submitChallenge(sc){
-  const ch = activeChallenge; if (!ch) return; activeChallenge = null;
+  const ch = activeChallenge; if (!ch || ch.mode === 'live') return; activeChallenge = null;
   markStarter('social');
   if (!cloud.on || !cloud.uid) return;
   (ch.mode === 'accept' ? cloud.finishChallenge(ch, sc) : cloud.sendChallenge(ch.friend, sc)).catch(e => console.warn('challenge failed', e));
@@ -2050,7 +2204,9 @@ function startGame(){
   banner = prevBest > 0
     ? {title:`BEAT ${prevBest}!`, sub:'Score more than your best — go!', t:2.2}
     : {title:'FIRST GOAL: 25', sub:'Slice the fruit, avoid the bombs!', t:2.2};
-  if (activeChallenge && activeChallenge.mode === 'accept'){
+  if (activeChallenge && activeChallenge.mode === 'live'){
+    banner = {title:'DUEL!', sub:`vs ${activeChallenge.friend.name} — highest score wins`, t:2.4};
+  } else if (activeChallenge && activeChallenge.mode === 'accept'){
     goal = activeChallenge.target; goalLabel = 'TARGET';
     banner = {title:`BEAT ${goal}!`, sub:`Challenge from ${activeChallenge.friend.name}`, t:2.2};
   } else if (activeChallenge){
@@ -2085,6 +2241,7 @@ function finishRun(){
 function hasAds(){ return !!(window.AndroidApp && AndroidApp.showRewarded); }
 function showGameOver(){
   state = 'menu';
+  if (activeChallenge && activeChallenge.mode === 'live'){ duelFinish(); return; }
   const mbv = (user.mb || {})[runMode] || 0, cls = runMode === 'classic';
   const best2 = cls ? Math.max(user.best, score) : Math.max(mbv, score);
   const newBest = score > (cls ? user.best : mbv);
