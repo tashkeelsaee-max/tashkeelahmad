@@ -216,6 +216,50 @@
 #hero{gap:clamp(5px,1vh,8px)}
 @media (max-height:640px){.hMid{min-height:170px}.sb{height:48px;width:50px;font-size:20px}#home .mdesc{display:none}}
 @media (min-width:600px){#hero{max-width:480px;margin:0 auto;width:100%}#home .card{max-width:100%}}
+
+/* ---- jungle shop chrome (shop, ranks, wallet) ---- */
+.jng{background:radial-gradient(circle at 0 0,#2e9b3c 0 16%,transparent 17%),radial-gradient(circle at 100% 0,#3bb046 0 15%,transparent 16%),radial-gradient(circle at 100% 70%,#2c9a52 0 14%,transparent 15%),linear-gradient(180deg,#2d8fe3 0%,#4cb8ea 38%,#2fa35a 100%)!important}
+.jng .card{position:relative;z-index:2;background:linear-gradient(180deg,#2b1150,#150a2b 70%)!important;border:4px solid #f2ae2e!important;border-radius:30px 30px 26px 26px!important;box-shadow:0 0 0 3px #b9741a,0 14px 30px rgba(0,0,0,.5),inset 0 0 30px rgba(190,110,255,.18)!important;padding:0 14px 16px!important;max-width:420px}
+.awn{position:relative;margin:0 -14px 8px;height:70px;border-radius:24px 24px 50% 50%/24px 24px 26px 26px;background:repeating-linear-gradient(90deg,#e8384f 0 34px,#fff1f4 34px 68px);box-shadow:inset 0 -10px 0 rgba(0,0,0,.14),0 3px 0 #b9741a;display:flex;align-items:center;justify-content:center;overflow:visible}
+.awn .lg{font:900 25px var(--ui);color:#ffd23a;-webkit-text-stroke:5px #7a2600;paint-order:stroke fill;text-shadow:0 3px 0 #7a2600;transform:rotate(-3deg);letter-spacing:1px}
+.awn i{position:absolute;font-style:normal;font-size:40px;top:6px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.awn .f1{left:14%;transform:rotate(-14deg)}.awn .f2{right:14%;transform:rotate(12deg)}
+.jng .lux-title{display:table;margin:0 auto 6px;padding:5px 20px;border-radius:18px;background:linear-gradient(#9a45e8,#5a1fa8);border:3px solid #f2ae2e;box-shadow:0 4px 0 #3a1170,inset 0 2px 0 rgba(255,255,255,.3);font-size:clamp(20px,6.4vw,27px)!important;color:#ffe45c!important;-webkit-text-stroke:0;text-shadow:0 2px 0 #5a2b00!important}
+#wallet.jng .lux-title{background:linear-gradient(#f0485c,#b8182e);box-shadow:0 4px 0 #6e0c1b,inset 0 2px 0 rgba(255,255,255,.3)}
+.jng .sub#shopCoins,.jng #shopCoins{display:table;margin:2px auto 4px!important;padding:3px 18px;border:2px solid #b9741a;border-radius:20px;background:rgba(0,0,0,.35);color:#fff;font-weight:900}
+.jng .chip{background:linear-gradient(#5b2c9e,#33165f)!important;border:2px solid #b072f2!important;color:#fff!important;border-radius:16px!important;box-shadow:0 3px 0 #1c0a38!important}
+.jng .chip.on{background:linear-gradient(#ffe86a,#f2ae12)!important;color:#4a2800!important;border-color:#fff2a8!important}
+.jng .big.ghost,.jng .big{background:linear-gradient(#fff07a,#f5b014 70%,#dc8b00)!important;border:3px solid #fff1a0!important;color:#4a2400!important;border-radius:40px!important;box-shadow:0 6px 0 #9a5a00,0 10px 16px rgba(0,0,0,.4),inset 0 3px 0 rgba(255,255,255,.7)!important;text-shadow:none!important}
+.jng .tbtn{background:rgba(0,0,0,.35)!important;border-radius:16px!important}
+.jng .tbtn.on{background:var(--tc)!important}
+.jng .knife{background:linear-gradient(#25306e,#121a45)!important;border:2px solid #f2ae2e!important;border-radius:14px}
+.jng .knife.on{box-shadow:0 0 14px #ffd54f!important;background:linear-gradient(#3b4aa0,#1a2566)!important}
+.jng .pack{background:linear-gradient(#3b1b6e,#1d0d3d)!important;border:2px solid #f2ae2e!important;border-radius:16px}
+.jng .pack button,.jng .mini{background:linear-gradient(#fff07a,#f2ae12)!important;box-shadow:0 3px 0 #9a5a00!important;border-radius:14px}
+.jng .pack.gift{border-color:#fff2a8!important;box-shadow:0 0 16px rgba(255,210,60,.5)}
+.jng .pack .tag{background:linear-gradient(#ff4b4b,#c4161c)}
+.jng .podium{align-items:flex-end}
+.jng .pod{background:linear-gradient(#3b1b6e,#1d0d3d)!important;border:3px solid #7e5bd0!important;border-radius:18px 18px 8px 8px}
+.jng .pod.p1{border-color:#ffd54f!important;background:linear-gradient(#7a2a2a,#3a0f1f)!important;box-shadow:0 0 22px rgba(255,213,79,.6)}
+.jng .pod.p2{border-color:#9fd2ff!important;background:linear-gradient(#27467e,#12214a)!important}
+.jng .pod.p3{border-color:#ffb27a!important;background:linear-gradient(#6a3320,#341810)!important}
+.jng .lbrow{background:linear-gradient(90deg,#3b1b6e,#1d0d3d)!important;border:2px solid #8a58e0!important;border-radius:16px!important}
+.jng .lbrow.me{border-color:#ffc83a!important;background:linear-gradient(90deg,#6a4a10,#2d1d05)!important;box-shadow:0 0 14px rgba(255,200,60,.5)}
+.jng .wid{background:linear-gradient(#5a3510,#2a1705)!important;border:3px solid #f2ae2e!important;border-radius:18px;box-shadow:0 0 14px rgba(255,190,60,.35)}
+.jng .wbal div{border-radius:14px!important}
+.jng .wbal div:nth-child(1){background:linear-gradient(#6a3410,#2c1304)!important;border-color:#ffb02e!important}
+.jng .wbal div:nth-child(2){background:linear-gradient(#5a1fa8,#2a0f58)!important;border-color:#c58cff!important}
+.jng .wbal div:nth-child(3){background:linear-gradient(#1d3f8e,#0e1f4a)!important;border-color:#6fb4ff!important}
+.jng .row .mini[data-w=buy]{background:linear-gradient(#7be34a,#2f9b14)!important;color:#fff!important;box-shadow:0 3px 0 #1c6a0a!important}
+.jng .row .mini[data-w=exch]{background:linear-gradient(#ffc04a,#f07a0a)!important;color:#fff!important;box-shadow:0 3px 0 #9a4a00!important}
+.jng .wrow input{background:#fff6e8!important;border:3px solid #f2ae2e!important;color:#3a2000!important;border-radius:16px}
+.jng .wsec{color:#ffe45c}
+.cf{position:fixed;z-index:3;pointer-events:none;font-size:clamp(46px,15vw,78px);filter:drop-shadow(0 6px 4px rgba(0,0,0,.45));display:none}
+.jng:not(.hidden) .cf{display:block}
+.cf.l{left:-4px;bottom:-4px;transform:rotate(-12deg);font-size:clamp(60px,20vw,100px)}
+.cf.r{right:-2px;bottom:-2px;transform:rotate(14deg);font-size:clamp(54px,18vw,90px)}
+.cf.r2{right:clamp(36px,13vw,70px);bottom:-6px;font-size:clamp(30px,10vw,48px);transform:rotate(-8deg)}
+@media (max-height:640px){.awn{height:52px}.awn i{font-size:30px}.cf{display:none!important}}
 /* ---- smooth animations ---- */
 button,.sb,.nb,.qbtn,.mpill,.knife,.pick div,.chip,.big,.hPill u,.lbrow,.stat{transition:transform .14s cubic-bezier(.2,.9,.3,1.3),filter .14s,box-shadow .14s,background .2s,opacity .2s;-webkit-tap-highlight-color:transparent}
 button:active,.sb:active,.nb:active,.qbtn:active,.mpill:active,.knife:active,.pick div:active,.hPill u:active{transform:scale(.92) translateY(2px);filter:brightness(1.15)}
@@ -490,8 +534,9 @@ h3{color:#fff3d6;text-shadow:0 2px 0 #6b3510}
 </section>
 
 <!-- LEADERBOARD -->
-<section id="leaders" class="screen hidden lux">
+<section id="leaders" class="screen hidden lux jng">
   <div class="card">
+    <div class="awn"><i class="f1">🍉</i><span class="lg">Juicy Slice</span><i class="f2">🍊</i></div>
     <div class="lux-title">👑 Top 50 Players</div>
     <div class="row" style="gap:8px;margin-bottom:8px"><button class="chip" id="lbTabS">🏆 Score</button><button class="chip" id="lbTabC">🪙 Coins</button></div>
     <div class="tierbar" id="lbTiers"></div>
@@ -499,6 +544,7 @@ h3{color:#fff3d6;text-shadow:0 2px 0 #6b3510}
     <div id="lbList"></div>
     <div class="row"><button class="big ghost" id="lbBack">← Back</button></div>
   </div>
+<div class="cf l">🍉</div><div class="cf r">🍊</div><div class="cf r2">🍓</div>
 </section>
 
 <!-- FRIENDS -->
@@ -520,13 +566,15 @@ h3{color:#fff3d6;text-shadow:0 2px 0 #6b3510}
     <div class="row"><button class="big ghost" id="chBack">← Back</button></div>
   </div>
 </section>
-<section id="wallet" class="screen hidden lux">
+<section id="wallet" class="screen hidden lux jng">
   <div class="card">
+    <div class="awn"><i class="f1">🍉</i><span class="lg">Juicy Slice</span><i class="f2">🍊</i></div>
     <div class="lux-title">👛 Wallet</div>
     <p class="err" id="wMsg" style="margin-top:8px"></p>
     <div id="wBody"></div>
     <div class="row"><button class="big ghost" id="wBack">← Back</button></div>
   </div>
+<div class="cf l">🍉</div><div class="cf r">🍊</div><div class="cf r2">🍓</div>
 </section>
 
 <!-- LOADING -->
@@ -549,8 +597,9 @@ h3{color:#fff3d6;text-shadow:0 2px 0 #6b3510}
 </section>
 
 <!-- SHOP -->
-<section id="shop" class="screen hidden lux">
+<section id="shop" class="screen hidden lux jng">
   <div class="card">
+    <div class="awn"><i class="f1">🍉</i><span class="lg">Juicy Slice</span><i class="f2">🍊</i></div>
     <div class="lux-title">💎 Luxury Shop</div>
     <p class="sub" id="shopCoins" style="font-size:15px;margin:4px 0 4px"></p>
     <p class="sub" id="shopMsg" style="font-size:12px;min-height:16px;margin:0 0 6px"></p>
@@ -558,6 +607,7 @@ h3{color:#fff3d6;text-shadow:0 2px 0 #6b3510}
     <div class="shopgrid" id="shopGrid"></div>
     <div class="row"><button class="big ghost" id="shopBack">← Back</button></div>
   </div>
+<div class="cf l">🍉</div><div class="cf r">🍊</div><div class="cf r2">🍓</div>
 </section>
 
 <!-- DELETE ACCOUNT -->
