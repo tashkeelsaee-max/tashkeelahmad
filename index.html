@@ -296,6 +296,23 @@
 @keyframes dfall{to{transform:translateY(110vh) rotate(540deg)}}
 .dcard .mbtns{margin-top:14px;flex-direction:column}
 .dcard .reward{display:inline-block;margin-top:8px;padding:6px 16px;border-radius:20px;background:rgba(0,0,0,.35);border:2px solid #ffd54f;color:#ffe45c;font-weight:900;animation:popIn .5s .9s backwards}
+
+.dstats{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:2px 0 10px}
+.dstats div{text-align:center;border-radius:12px;padding:6px 0;background:rgba(0,0,0,.35);border:2px solid #b9741a;font-size:10px;color:#ffe9b0;font-weight:800}
+.dstats b{display:block;font-size:16px;color:#ffd54f}
+.stkpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.stkpick .chip{padding:12px 2px;font-size:15px}.stkpick .chip.off{opacity:.35}
+/* streak popup */
+.stk{gap:5px}
+.stk div{position:relative;border:2px solid #b072f2;background:linear-gradient(#4a2390,#2a1060);color:#fff;font-weight:800;font-size:10px;padding:7px 0}
+.stk div b{font-size:18px;margin:2px 0}
+.stk .done{opacity:1;border-color:#5fd36b;background:linear-gradient(#1f6b34,#124a22)}
+.stk .done b{color:#8dff9c}
+.stk .now{border-color:#fff2a8;background:linear-gradient(#ffe86a,#f2ae12);color:#4a2800;animation:stkNow 1s ease-in-out infinite alternate;transform:scale(1.12);z-index:2}
+.stk .now b{color:#7a3a00}
+@keyframes stkNow{from{box-shadow:0 0 6px rgba(255,213,79,.5)}to{box-shadow:0 0 20px rgba(255,213,79,1)}}
+.stkfire{font-size:64px;line-height:1;animation:dbounce 1.1s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(255,120,0,.6))}
+.stkn{font:900 18px var(--ui);color:#ffd54f;margin:2px 0 4px}
 /* ---- smooth animations ---- */
 button,.sb,.nb,.qbtn,.mpill,.knife,.pick div,.chip,.big,.hPill u,.lbrow,.stat{transition:transform .14s cubic-bezier(.2,.9,.3,1.3),filter .14s,box-shadow .14s,background .2s,opacity .2s;-webkit-tap-highlight-color:transparent}
 button:active,.sb:active,.nb:active,.qbtn:active,.mpill:active,.knife:active,.pick div:active,.hPill u:active{transform:scale(.92) translateY(2px);filter:brightness(1.15)}
@@ -584,23 +601,27 @@ h3{color:#fff3d6;text-shadow:0 2px 0 #6b3510}
 </section>
 
 <!-- FRIENDS -->
-<section id="friends" class="screen hidden lux">
+<section id="friends" class="screen hidden lux jng">
   <div class="card">
+    <div class="awn"><i class="f1">🍉</i><span class="lg">Juicy Slice</span><i class="f2">🍊</i></div>
     <div class="lux-title">👥 Friends</div>
     <div class="row" style="gap:5px;margin-top:8px"><button class="chip" id="frTabF" style="padding:7px 2px;font-size:12px">👥 Friends</button><button class="chip" id="frTabC" style="padding:7px 2px;font-size:12px">⚔️ Duels</button><button class="chip" id="frTabR" style="padding:7px 2px;font-size:12px">📩 Inbox</button><button class="chip" id="frTabA" style="padding:7px 2px;font-size:12px">➕ Add</button></div>
     <p class="err" id="frMsg" style="margin-top:8px"></p>
     <div id="frBody"></div>
     <div class="row"><button class="big ghost" id="frBack">← Back</button></div>
   </div>
+<div class="cf l">🍉</div><div class="cf r">🍊</div><div class="cf r2">🍓</div>
 </section>
-<section id="chat" class="screen hidden lux">
+<section id="chat" class="screen hidden lux jng">
   <div class="card">
+    <div class="awn"><i class="f1">🍉</i><span class="lg">Juicy Slice</span><i class="f2">🍊</i></div>
     <div class="lux-title">💬 Chat &amp; Gifts</div>
     <div class="row" style="gap:5px;margin-top:8px"><button class="chip" id="chTabL" style="padding:7px 2px;font-size:12px">🌍 Lobby</button><button class="chip" id="chTabF" style="padding:7px 2px;font-size:12px">👥 Friends</button><button class="chip" id="chTabG" style="padding:7px 2px;font-size:12px">🎁 Gifts</button></div>
     <p class="err" id="chMsg" style="margin-top:8px"></p>
     <div id="chBody"></div>
     <div class="row"><button class="big ghost" id="chBack">← Back</button></div>
   </div>
+<div class="cf l">🍉</div><div class="cf r">🍊</div><div class="cf r2">🍓</div>
 </section>
 <section id="wallet" class="screen hidden lux jng">
   <div class="card">
@@ -619,9 +640,10 @@ h3{color:#fff3d6;text-shadow:0 2px 0 #6b3510}
 </section>
 
 <!-- AVATAR PICKER -->
-<section id="avatars" class="screen hidden">
+<section id="avatars" class="screen hidden lux jng">
   <div class="card">
-    <div class="over-title" style="font-size:30px;color:#ffd54f;text-shadow:0 4px 0 #8a4b00">🎭 Your Avatar</div>
+    <div class="awn"><i class="f1">🍉</i><span class="lg">Juicy Slice</span><i class="f2">🍊</i></div>
+    <div class="lux-title">🎭 Your Avatar</div>
     <p class="sub" id="avTier" style="font-size:13px;margin:4px 0 12px"></p>
     <div class="pick" id="avPick"></div>
     <p class="sub" style="font-size:12px;margin:12px 0 8px">Level up to unlock more avatars.</p>
@@ -630,6 +652,7 @@ h3{color:#fff3d6;text-shadow:0 2px 0 #6b3510}
     <p class="note">Your photo is saved only on this device and only you can see it.</p>
     <div class="row"><button class="big ghost" id="avBack">← Back</button></div>
   </div>
+<div class="cf l">🍉</div><div class="cf r">🍊</div><div class="cf r2">🍓</div>
 </section>
 
 <!-- SHOP -->
@@ -871,7 +894,7 @@ const LS = {
 let accounts = LS.get('js_accounts', {});
 let userKey = null, user = null;
 const settings = Object.assign({sfx:true, music:true, voice:true, vib:true}, LS.get('js_settings', {}));
-const PROFILE_FIELDS = ['name','created','best','sliced','games','topLevel','knife','avatar','coins','bought','day','owned','frame','gems','stars','pid','nameAt','tx','welcomed','streak','starter','spin','ach','stats','mb','refBy','refPaid','tw','twClaimed','rated'];
+const PROFILE_FIELDS = ['name','created','best','sliced','games','topLevel','knife','avatar','coins','bought','day','owned','frame','gems','stars','pid','nameAt','tx','welcomed','streak','starter','spin','ach','stats','mb','refBy','refPaid','tw','twClaimed','rated','duel'];
 const photoKey = () => 'js_photo_' + userKey;   // photo never leaves this device
 const getPhoto = () => (userKey ? LS.get(photoKey(), null) : null);
 
@@ -1288,7 +1311,9 @@ function renderFriends(){
     return;
   }
   if (frTab === 'c'){
-    body.innerHTML = d.challenges.length ? d.challenges.map(chalRow).join('') : '<p class="sub">No challenges yet. Challenge a friend with ⚔️ from the Friends tab — the higher score wins!</p>';
+    const du = user.duel || {w:0,l:0,d:0,cur:0,best:0}, tot = du.w + du.l + du.d;
+    const stats = `<div class="dstats"><div><b>${du.w}</b>Wins</div><div><b>${du.l}</b>Losses</div><div><b>${tot ? Math.round(du.w / tot * 100) : 0}%</b>Win rate</div><div><b>🔥${du.cur}</b>Streak</div><div><b>${du.best}</b>Best</div></div>`;
+    body.innerHTML = stats + (d.challenges.length ? d.challenges.map(chalRow).join('') : '<p class="sub">No duels yet. Tap ⚔️ next to a friend — live duel, highest score wins!</p>');
     return;
   }
   const inc = d.incoming.map(r => `<div class="lbrow"><div class="nm">${esc(r.fromName)}<br><small>wants to be your friend</small></div><button class="mini" data-act="acc" data-id="${r.id}">Accept</button><button class="mini red" data-act="dec" data-id="${r.id}">✕</button></div>`).join('');
@@ -1299,7 +1324,7 @@ $('frBody').onclick = async e => {
   const b = e.target.closest('button[data-act]'); if (!b || !frData) return;
   const act = b.dataset.act, id = b.dataset.id;
   try {
-    if (act === 'chal'){ sfx.click(); duelRequest({uid:b.dataset.uid, name:b.dataset.name}); return; }
+    if (act === 'chal'){ sfx.click(); pickStake({uid:b.dataset.uid, name:b.dataset.name}); return; }
     if (act === 'play'){
       const c = frData.challenges.find(x => x.id === id); if (!c) return; sfx.click();
       activeChallenge = {mode:'accept', id, from:c.from, target:c.fromScore, friend:{uid:c.from, name:c.fromName}}; startGame(); return;
@@ -1573,7 +1598,7 @@ function popWelcome(){
 const STREAK = [{c:50},{c:75},{c:100},{c:150},{c:200},{c:250},{c:300, g:10, knife:'lx0'}];
 function popStreak(n){
   const tiles = STREAK.map((r, i) => `<div class="${i + 1 < n ? 'done' : i + 1 === n ? 'now' : ''}">Day ${i + 1}<b>${i + 1 < n ? '✓' : i === 6 ? '🗡️' : '🪙'}</b>${r.c}${r.g ? '<br>+' + r.g + '💎' : ''}</div>`).join('');
-  openModal(`<h2>🔥 Daily Streak</h2><p>Come back every day for bigger rewards!</p><div class="stk">${tiles}</div><p>Today (Day ${n}): <b style="color:#ffd54f">${rewardText(STREAK[n - 1])}</b></p><div class="mbtns"><button class="big" data-m="claim">CLAIM</button></div>`,
+  openModal(`<div class="stkfire">🔥</div><h2>Daily Streak</h2><div class="stkn">Day ${n} of 7</div><p>Come back every day for bigger rewards!</p><div class="stk">${tiles}</div><p>Today (Day ${n}): <b style="color:#ffd54f">${rewardText(STREAK[n - 1])}</b></p><div class="mbtns"><button class="big" data-m="claim">CLAIM</button></div>`,
     a => { if (a !== 'claim') return; user.streak = {n, last:dayKey()}; giveReward(STREAK[n - 1], 'Daily streak'); sfx.chime([988,1319,1568], .07); voice('Streak bonus!'); closeModal(); showHome(); });
 }
 function popChallenge(c){
@@ -1621,19 +1646,27 @@ function duelClose(){ clearTimeout(duelTimer); if (duelWatch){ try { duelWatch()
 function duelDocWatch(id, cb){ if (duelWatch){ try { duelWatch(); } catch(_){ } } const F = cloud.fb; duelWatch = F.onSnapshot(F.doc(cloud.db, 'challenges', id), sn => { if (sn.exists()) cb({id, ...sn.data()}); }, () => {}); }
 const duelSet = (id, patch) => cloud.fb.updateDoc(cloud.fb.doc(cloud.db, 'challenges', id), patch);
 /* sender: ask a friend */
-async function duelRequest(friend){
+const STAKES = [0, 50, 100, 250, 500];
+function pickStake(friend){
+  const co = user.coins || 0;
+  openModal(`<div class="big2">⚔️</div><h2>Duel ${esc(friend.name)}</h2><p>Choose the bet. Winner takes both bets!<br><small>You have ${co} 🪙</small></p><div class="stkpick">${STAKES.map(v => `<button class="chip ${v > co ? 'off' : ''}" data-m="${v}" ${v > co ? 'disabled' : ''}>${v ? v + ' 🪙' : 'Free'}</button>`).join('')}</div><div class="mbtns"><button class="big ghost" data-m="x">Cancel</button></div>`,
+    a => { closeModal(); if (a === 'x') return; duelRequest(friend, +a); });
+}
+async function duelRequest(friend, stake){
+  stake = stake || 0;
+  if (stake > (user.coins || 0)) stake = 0;
   if (!cloud.on || cloud.uid !== userKey || isGuest()){ return; }
-  duelShow(`<div class="dsp"></div><h2>⚔️ Challenge sent!</h2><p>Waiting for <b>${esc(friend.name)}</b> to accept…</p><div class="mbtns"><button class="big ghost" id="dCancel">✖ CANCEL</button></div>`);
+  duelShow(`<div class="dsp"></div><h2>⚔️ Challenge sent!</h2><p>Waiting for <b>${esc(friend.name)}</b> to accept…</p>${stake ? `<p>Bet: <b>${stake} 🪙</b> each</p>` : ''}<div class="mbtns"><button class="big ghost" id="dCancel">✖ CANCEL</button></div>`);
   dEl.classList.remove('hidden'); dEl.className = '';
   let id;
-  try { id = await cloud.fb.addDoc(cloud.col('challenges'), {from:cloud.uid, to:friend.uid, fromName:user.name, toName:friend.name, live:true, status:'pending', fromScore:null, toScore:null, winner:null, claimed:[], created:Date.now()}).then(r => r.id); }
+  try { id = await cloud.fb.addDoc(cloud.col('challenges'), {from:cloud.uid, to:friend.uid, fromName:user.name, toName:friend.name, live:true, stake, status:'pending', fromScore:null, toScore:null, winner:null, claimed:[], created:Date.now()}).then(r => r.id); }
   catch(e){ duelShow(`<h2>😕 Could not send</h2><p>Check your internet and try again.</p><div class="mbtns"><button class="big" id="dOk">OK</button></div>`); $('dOk').onclick = duelClose; return; }
   markStarter('social');
   let started = false;
   $('dCancel').onclick = async () => { sfx.click(); started = true; try { await duelSet(id, {status:'cancelled'}); } catch(_){ } duelClose(); };
   duelDocWatch(id, c => {
     if (started) return;
-    if (c.status === 'accepted'){ started = true; clearTimeout(duelTimer); runDuel(id, 'from', {uid:friend.uid, name:friend.name}); }
+    if (c.status === 'accepted'){ started = true; clearTimeout(duelTimer); runDuel(id, 'from', {uid:friend.uid, name:friend.name}, stake); }
     else if (c.status === 'declined'){ started = true; clearTimeout(duelTimer); sfx.miss(); duelShow(`<div style="font-size:70px">🚫</div><h2>${esc(friend.name)} declined</h2><p>Maybe next time!</p><div class="mbtns"><button class="big" id="dOk">OK</button></div>`); $('dOk').onclick = duelClose; }
   });
   duelTimer = setTimeout(async () => { if (started) return; started = true; try { await duelSet(id, {status:'expired'}); } catch(_){ } sfx.miss(); duelShow(`<div style="font-size:70px">⏳</div><h2>No response</h2><p>${esc(friend.name)} did not accept in time.</p><div class="mbtns"><button class="big" id="dOk">OK</button></div>`); $('dOk').onclick = duelClose; }, 60000);
@@ -1660,7 +1693,8 @@ function incomingLive(c){
   if (state === 'play' || !dEl.classList.contains('hidden')) { duelSet(c.id, {status:'declined'}).catch(()=>{}); return; }
   try { closeModal(); } catch(_){ }
   sfx.chime([784,1047,1319], .08); buzz([40,60,40]); voice('Challenge!');
-  duelShow(`<div style="font-size:64px;animation:bob 1s infinite">⚔️</div><h2>${esc(c.fromName || 'A friend')} challenges you!</h2><p>Live duel — highest score wins.<br>The game starts when you accept.</p><div class="mbtns"><button class="big" id="dPlay">▶ PLAY NOW</button><button class="big ghost" id="dDec">✖ DECLINE</button></div>`);
+  const stake = +c.stake || 0, poor = stake > (user.coins || 0);
+  duelShow(`<div style="font-size:64px;animation:bob 1s infinite">⚔️</div><h2>${esc(c.fromName || 'A friend')} challenges you!</h2><p>Live duel — highest score wins.<br>The game starts when you accept.</p>${stake ? `<p class="reward" style="animation:none">Bet: ${stake} 🪙 each</p>${poor ? '<p>You need ' + stake + ' 🪙 to join.</p>' : ''}` : ''}<div class="mbtns"><button class="big" id="dPlay" ${poor ? 'disabled style="opacity:.45"' : ''}>▶ PLAY NOW</button><button class="big ghost" id="dDec">✖ DECLINE</button></div>`);
   dEl.className = '';
   let done = false;
   duelDocWatch(c.id, d => { if (!done && d.status !== 'pending'){ done = true; duelClose(); } });
@@ -1673,13 +1707,15 @@ function incomingLive(c){
       if (!sn.exists() || sn.data().status !== 'pending'){ duelShow(`<div style="font-size:60px">⌛</div><h2>Challenge expired</h2><div class="mbtns"><button class="big" id="dOk">OK</button></div>`); $('dOk').onclick = duelClose; return; }
       await duelSet(c.id, {status:'accepted'});
     } catch(_){ duelShow(`<h2>😕 Could not join</h2><div class="mbtns"><button class="big" id="dOk">OK</button></div>`); $('dOk').onclick = duelClose; return; }
-    runDuel(c.id, 'to', {uid:c.from, name:c.fromName || 'Friend'});
+    runDuel(c.id, 'to', {uid:c.from, name:c.fromName || 'Friend'}, stake);
   };
 }
 /* both players: 3-2-1 then play */
-function runDuel(id, role, opp){
+function runDuel(id, role, opp, stake){
+  stake = stake || 0;
+  if (stake){ txWhy = 'Duel bet'; user.coins = Math.max(0, (user.coins || 0) - stake); saveUser(); }
   if (duelWatch){ try { duelWatch(); } catch(_){ } duelWatch = null; }
-  duelCur = {id, role, opp};
+  duelCur = {id, role, opp, stake};
   let n = 3;
   const tick = () => {
     if (n > 0){ duelShow(`<p style="font-size:16px;font-weight:900">⚔️ DUEL vs ${esc(opp.name)}</p><div class="dcnt" id="dN">${n}</div>`); sfx.click(); buzz(20); n--; setTimeout(tick, 900); }
@@ -1703,23 +1739,30 @@ function duelFinish(){
 function duelResult(d, my, opp, forfeit){
   if (duelWatch){ try { duelWatch(); } catch(_){ } duelWatch = null; }
   const win = forfeit || my > opp, draw = !forfeit && my === opp, cls = win ? 'win' : draw ? 'draw' : 'lose';
-  if (win && !liveDone.has(d.id)){
-    liveDone.add(d.id); txWhy = 'Duel won'; user.coins = (user.coins || 0) + 50; user.gems = (user.gems || 0) + 1; saveUser();
-    try { cloud.fb.updateDoc(cloud.fb.doc(cloud.db, 'challenges', d.id), {winner: cloud.uid, status:'done', claimed: cloud.fb.arrayUnion(cloud.uid)}); } catch(_){ }
-  } else if (!win && !draw && !liveDone.has(d.id)){
-    liveDone.add(d.id); try { cloud.fb.updateDoc(cloud.fb.doc(cloud.db, 'challenges', d.id), {status:'done'}); } catch(_){ }
+  const stake = d.stake || 0; let reward = '';
+  if (!liveDone.has(d.id)){
+    liveDone.add(d.id);
+    const du = user.duel = user.duel || {w:0, l:0, d:0, cur:0, best:0};
+    if (win){ du.w++; du.cur++; du.best = Math.max(du.best, du.cur); } else if (draw){ du.d++; } else { du.l++; du.cur = 0; }
+    txWhy = 'Duel';
+    if (win && stake){ user.coins = (user.coins || 0) + stake * 2; reward = `+${stake * 2} 🪙`; }
+    else if (win){ user.coins = (user.coins || 0) + 50; user.gems = (user.gems || 0) + 1; reward = '+50 🪙  +1 💎'; }
+    else if (draw && stake){ user.coins = (user.coins || 0) + stake; reward = `${stake} 🪙 returned`; }
+    saveUser(); try { achCheck(); } catch(_){ }
+    try { cloud.fb.updateDoc(cloud.fb.doc(cloud.db, 'challenges', d.id), win ? {winner: cloud.uid, status:'done', claimed: cloud.fb.arrayUnion(cloud.uid)} : {status:'done'}); } catch(_){ }
   }
   const title = win ? 'YOU WIN!' : draw ? 'DRAW!' : 'YOU LOSE', ico = win ? '🏆' : draw ? '🤝' : '💔';
   duelShow(`<div class="dtro">${ico}</div><div class="dres">${title}</div>
     <div class="dvs"><div class="${win ? 'w' : ''}"><small>You</small><b>${my}</b></div><div class="${!win && !draw ? 'w' : ''}"><small>${esc(d.opp.name)}</small><b>${forfeit ? '—' : opp}</b></div></div>
-    ${forfeit ? '<p>Your friend left the match.</p>' : ''}${win ? '<div class="reward">+50 🪙  +1 💎</div>' : ''}
+    ${forfeit ? '<p>Your friend left the match.</p>' : ''}${reward ? `<div class="reward">${reward}</div>` : (!win && !draw && stake ? `<div class="reward" style="border-color:#ff6b7a;color:#ff9aa5">-${stake} 🪙</div>` : '')}
+    ${(user.duel && user.duel.cur > 1 && win) ? `<p>🔥 ${user.duel.cur} wins in a row!</p>` : ''}
     <div class="mbtns"><button class="big" id="dAgain">⚔️ REMATCH</button><button class="big ghost" id="dHome">🏠 HOME</button></div>`, 'd' + cls);
   dEl.className = cls;
   if (win){ sfx.chime([988,1319,1568,1976], .09); voice('You win!'); buzz([60,40,60,40,120]); duelConfetti(['🎉','⭐','🪙','💎','✨','🍉','🍊'], 46); }
   else if (draw){ sfx.chime([784,784], .1); voice('Draw!'); }
   else { sfx.miss(); setTimeout(() => sfx.miss(), 250); voice('You lose!'); buzz([200,80,200]); duelConfetti(['💧','💔','😢'], 22, true); }
   $('dHome').onclick = () => { sfx.click(); activeChallenge = null; duelCur = null; duelClose(); showHome(); };
-  $('dAgain').onclick = () => { sfx.click(); activeChallenge = null; duelCur = null; const o = d.opp; duelClose(); showHome(); duelRequest(o); };
+  $('dAgain').onclick = () => { sfx.click(); activeChallenge = null; duelCur = null; const o = d.opp; duelClose(); showHome(); pickStake(o); };
 }
 function duelConfetti(set, n, slow){
   const box = $('dconf'); let h = '';
@@ -2906,6 +2949,10 @@ const ACH = [
   {id:'a9', t:'Reach Level 8',          v:() => user.topLevel || 1, n:8,   r:{c:300, g:3}},
   {id:'a10',t:'Make a 5-fruit combo',   v:() => (user.stats || {}).combo5 || 0, n:1, r:{c:200, g:2}},
   {id:'a11',t:'Own 3 knives',           v:() => (user.owned || []).length, n:3, r:{c:300, g:3}},
+  {id:'d1',t:'Win your first duel',     v:() => (user.duel||{}).w || 0, n:1,  r:{c:100, g:1}},
+  {id:'d2',t:'Win 10 duels',           v:() => (user.duel||{}).w || 0, n:10, r:{c:400, g:5}},
+  {id:'d3',t:'Win 3 duels in a row',   v:() => (user.duel||{}).best || 0, n:3,  r:{c:300, g:3}},
+  {id:'d4',t:'Win 25 duels',           v:() => (user.duel||{}).w || 0, n:25, r:{c:1000, g:15}},
   {id:'a12',t:'Reach a 7-day streak',   v:() => (user.streak || {}).n || 0, n:7, r:{c:300, g:5}},
   {id:'a13',t:'Spin the wheel 5 times', v:() => (user.spin || {}).count || 0, n:5, r:{c:150, g:2}},
   {id:'a14',t:'Invite a friend',        v:() => user.refPaid || 0, n:1, r:{g:10}},
