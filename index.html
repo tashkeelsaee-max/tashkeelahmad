@@ -1598,7 +1598,7 @@ function renderAvatars(){
     d.innerHTML = html + (open ? '' : `<span class="lk">🪙 ${price}</span>`);
     d.onclick = ()=>{
       if (!open){
-        if ((user.coins || 0) < price){ sfx.miss(); popup_av(`Need ${price} 🪙`); return; }
+        if ((user.coins || 0) < price){ sfx.miss(); goBuyPack(`${price} 🪙`); return; }
         user.coins -= price; user.bought = [...(user.bought || []), id]; saveUser();
         sfx.coin(); voice('Avatar unlocked!'); renderAvatars(); return;
       }
@@ -1615,7 +1615,7 @@ function renderAvatars(){
     d.innerHTML = avatarHtml(a.id) + (open ? '' : `<span class="lk">💎 ${a.gems}</span>`);
     d.onclick = ()=>{
       if (!open){
-        if ((user.gems || 0) < a.gems){ sfx.miss(); popup_av(`Need ${a.gems} 💎`); return; }
+        if ((user.gems || 0) < a.gems){ sfx.miss(); goBuyPack(`${a.gems} 💎`); return; }
         user.gems -= a.gems; user.bought = [...(user.bought || []), a.id]; saveUser();
         sfx.coin(); voice('Avatar unlocked!'); renderAvatars(); return;
       }
@@ -1682,6 +1682,7 @@ let shopTab = 'p';
 const priceTag = it => it.gems ? `💎 ${it.gems}` : `🪙 ${it.coins}`;
 const canPay = it => it.gems ? (user.gems || 0) >= it.gems : (user.coins || 0) >= it.coins;
 const payFor = it => { if (it.gems) user.gems = (user.gems || 0) - it.gems; else user.coins = (user.coins || 0) - it.coins; };
+const goBuyPack = need => { shopTab = 'p'; renderShop(); setShopMsg(`Not enough! You need ${need}. Get a pack here 👇`); showScreen('shop'); const c = document.querySelector('#shop .card'); if (c) c.scrollTop = 0; };
 const setShopMsg = t => { $('shopMsg').textContent = t || ''; };
 function packCard(icon, title, sub, btn, tag, fn, disabled){
   const c = document.createElement('div'); c.className = 'pack';
@@ -1719,7 +1720,7 @@ function renderShop(){
     d.onclick = ()=>{
       if (got){ user.knife = k.id; saveUser(); sfx.chime([784,1047], .06); renderShop(); return; }
       if (!priced){ sfx.miss(); s.textContent = `Score ${k.need} to unlock`; return; }
-      if (!canPay(k)){ sfx.miss(); s.textContent = `Need ${priceTag(k)}`; return; }
+      if (!canPay(k)){ sfx.miss(); goBuyPack(priceTag(k)); return; }
       payFor(k); user.owned = [...(user.owned || []), k.id]; user.knife = k.id; saveUser();
       sfx.coin(); voice(k.lux ? 'Luxury blade unlocked!' : 'New knife unlocked!'); renderShop();
     };
@@ -1735,7 +1736,7 @@ function renderShop(){
     const s = document.createElement('span'); s.textContent = got ? f.name : priceTag(f); d.appendChild(s);
     d.onclick = ()=>{
       if (got){ user.frame = f.id; saveUser(); sfx.chime([784,1047], .06); renderShop(); return; }
-      if (!canPay(f)){ sfx.miss(); s.textContent = `Need ${priceTag(f)}`; return; }
+      if (!canPay(f)){ sfx.miss(); goBuyPack(priceTag(f)); return; }
       payFor(f); user.owned = [...(user.owned || []), f.id]; user.frame = f.id; saveUser();
       sfx.coin(); voice('New frame!'); renderShop();
     };
