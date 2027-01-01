@@ -2418,6 +2418,19 @@ function finishRun(){
   saveUser();
 }
 function hasAds(){ return !!(window.AndroidApp && AndroidApp.showRewarded); }
+/* interstitial: only at a natural break (game over), every 3rd run, at least 2 minutes apart, never in duels */
+let interRuns = 0, interLast = Date.now();
+window.onInterstitialClosed = function(){ interLast = Date.now(); };
+function maybeInterstitial(){
+  try {
+    if (!(window.AndroidApp && AndroidApp.showInterstitial && AndroidApp.interstitialReady)) return;
+    if (++interRuns < 3 || Date.now() - interLast < 120000) return;
+    setTimeout(() => {
+      if ($('over').classList.contains('hidden') || adBusy || state === 'play') return;
+      try { if (AndroidApp.interstitialReady()){ interRuns = 0; interLast = Date.now(); AndroidApp.showInterstitial('gameover'); } } catch(_){ }
+    }, 1200);
+  } catch(_){ }
+}
 function showGameOver(){
   state = 'menu';
   if (activeChallenge && activeChallenge.mode === 'live'){ duelFinish(); return; }
@@ -2458,12 +2471,12 @@ function pollAds(){
     if ($('over').classList.contains('hidden')){ clearInterval(adPollT); return; }
     if (adBusy) return;
     let ready = false; try { ready = !!AndroidApp.adReady(); } catch(e){ }
-    $('adContinueBtn').disabled = !ready; $('adDailyBtn').disabled = !ready; $('adDoubleBtn').disabled = !ready;
     const m = $('adMsg').textContent, ours = !m || /Loading ad|No ad available/.test(m);
     if (!ours) return;
-    $('adMsg').textContent = ready ? '' : (Date.now() - t0 > 15000 ? 'No ad available right now. Please try again later.' : 'Loading ad…');
+    $('adMsg').textContent = '';
   };
   tick(); adPollT = setInterval(tick, 600);
+  maybeInterstitial();
 }
 function setAdBusy(b){
   adBusy = b;
@@ -3066,7 +3079,7 @@ function doSpin(){
 function spinH(a){
   if (a === 'close'){ if (!spinning) closeModal(); return; }
   if (a === 'spin'){ const st = spinState(); if (freeSpinReady()){ st.last = dayKey(); doSpin(); } else if (st.bonus > 0){ st.bonus--; doSpin(); } }
-  else if (a === 'ad'){ if (hasAds() && !spinning){ try { if (!AndroidApp.adReady()){ $('spinMsg').textContent = 'Ad is loading, try again in a moment.'; return; } } catch(_){ } watchAd('spin'); } }
+  else if (a === 'ad'){ if (hasAds() && !spinning){ watchAd('spin'); } }
 }
 function spinAdDone(){
   const st = spinState(); if (st.adN >= SPIN_AD_MAX) return;
